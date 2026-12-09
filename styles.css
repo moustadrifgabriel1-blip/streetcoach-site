@@ -76,10 +76,19 @@ ul.check li{padding:14px 0 14px 34px;border-bottom:1px solid var(--dim);position
 ul.check li::before{content:"";position:absolute;left:4px;top:22px;width:14px;height:8px;
   border-left:2px solid var(--mineral);border-bottom:2px solid var(--mineral);transform:rotate(-45deg)}
 
-footer{border-top:1px solid var(--dim);padding:40px 0;color:var(--steel);font-size:.92rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
-footer a{color:var(--steel)}
+footer{border-top:1px solid var(--dim);padding:56px 0 32px;color:var(--steel);font-size:.92rem}
+footer a{color:var(--steel);text-decoration:none}
+footer a:hover{color:var(--chalk)}
+.pied{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.pied .brand{color:var(--chalk)}
+.pied .marque p{margin:16px 0 20px;max-width:26em}
+.pied nav{display:flex;flex-direction:column;gap:10px}
+.pied nav b{color:var(--chalk);font:500 12px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.18em;
+  text-transform:uppercase;margin-bottom:6px}
+.pied .btn.petit,.pied .btn.petit:hover{color:#16181C}
+.btn.petit{min-height:44px;padding:0 18px;font-size:.92rem;border-radius:12px}
+.bas{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;margin-top:40px;padding-top:24px;
+  border-top:1px solid var(--dim);font-size:.82rem}
 
 /* Pages de texte (confidentialite, support) */
 .doc{padding:64px 0 88px}
@@ -143,6 +152,30 @@ footer a{color:var(--steel)}
 .final h2{font-size:clamp(2.2rem,6vw,4rem)}
 .final p{margin:16px 0 28px}
 
+/* Menu : appel permanent */
+.nav nav{align-items:center}
+.nav nav a.obtenir{background:var(--flare);color:#16181C;font-weight:700;padding:9px 16px;border-radius:10px}
+.nav nav a.obtenir:hover{background:#ff9240;color:#16181C}
+
+/* Accueil : histoire, questions */
+.signe{font:500 12px/1.5 "Martian Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--chalk);margin-top:24px}
+.parcours{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.parcours div{background:var(--graphite);border:1px solid var(--dim);border-radius:var(--r);padding:24px}
+.parcours b{display:block;white-space:nowrap;font:900 clamp(1.8rem,3.6vw,2.6rem)/1 "Archivo",sans-serif;
+  font-stretch:125%;color:var(--flare)}
+.parcours span{display:block;margin-top:10px;color:var(--steel);font-size:.95rem}
+.faq{max-width:46em}
+.faq details{border-bottom:1px solid var(--dim)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:20px 44px 20px 0;
+  font:700 1.08rem/1.3 "Archivo",sans-serif;font-stretch:110%}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font:400 1.6rem/1 "Geist",sans-serif;color:var(--flare);transition:transform .2s ease}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq summary:focus-visible{outline:3px solid var(--mineral);outline-offset:3px;border-radius:6px}
+.faq p{color:var(--steel);margin:0 0 20px;max-width:40em}
+
 .anime .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .anime .rv.vu{opacity:1;transform:none}
 .anime .grid .rv:nth-child(3n+2),.anime .chiffres .rv:nth-child(2){transition-delay:.08s}
@@ -157,6 +190,8 @@ footer a{color:var(--steel)}
   .grid{grid-template-columns:1fr}
   .figures{grid-template-columns:repeat(2,1fr)}
   .nav nav a.opt{display:none}
+  .pied{grid-template-columns:1fr 1fr}
+  .pied .marque{grid-column:1/-1}
   section{padding:56px 0}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.rail img,.figures img{transition:none}.ruban>div{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.rail img,.figures img,.faq summary::after{transition:none}.ruban>div{animation:none}}
