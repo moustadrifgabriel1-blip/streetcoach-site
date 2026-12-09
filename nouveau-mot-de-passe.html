@@ -32,12 +32,37 @@
 <article class="doc"><div class="wrap" style="max-width:460px">
 <span class="label">Compte</span>
 <h1>Nouveau mot de passe</h1>
-<p class="muted" id="intro">Choisis un nouveau mot de passe, d'au moins 8 caractères.</p>
+<p class="muted" id="intro">Tape le tien, ou prends celui qu'on te propose.</p>
+<style>
+.mdp{position:relative}
+.mdp input{width:100%;min-height:56px;padding:0 56px 0 16px;border-radius:16px;border:1.5px solid var(--dim);
+  background:var(--surface);color:var(--chalk);font:500 16px "Martian Mono",ui-monospace,monospace;transition:border-color .25s}
+.mdp input:focus-visible{outline:0;border-color:var(--chalk);box-shadow:0 0 0 3px rgba(237,238,240,.22)}
+.mdp[data-force=devinable] input{border-color:var(--flare)}
+.mdp[data-force=correct] input{border-color:#FFB061}
+.mdp[data-force=fort] input{border-color:var(--mineral)}
+.mdp button{position:absolute;right:4px;top:4px;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;
+  background:none;color:var(--steel);cursor:pointer}
+.mdp button[aria-pressed=true]{color:var(--chalk)}
+.mdp button:focus-visible,.lien:focus-visible{outline:3px solid var(--mineral);outline-offset:2px}
+#etat{min-height:1.6em;margin:10px 0 0;color:var(--steel)}
+#etat[data-force=devinable]{color:#FFB061}
+#etat[data-force=fort]{color:var(--mineral)}
+.lien{background:none;border:0;min-height:48px;padding:0;color:var(--chalk);font:inherit;font-weight:600;
+  text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.mdp input{transition:none}}
+</style>
 <form id="f" novalidate>
   <label for="mdp" class="label" style="display:block;margin:24px 0 8px">Nouveau mot de passe</label>
-  <input id="mdp" type="password" autocomplete="new-password" minlength="8" required
-    style="width:100%;min-height:56px;padding:0 16px;border-radius:16px;border:1px solid var(--dim);background:var(--surface);color:var(--chalk);font:inherit">
-  <p id="msg" role="status" aria-live="polite" class="muted" style="min-height:1.6em;margin:12px 0"></p>
+  <div class="mdp" id="boite">
+    <input id="mdp" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" minlength="8" required aria-describedby="etat">
+    <button type="button" id="oeil" aria-label="Afficher le mot de passe" aria-pressed="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+  <p id="etat">Au moins 8 caractères.</p>
+  <button type="button" class="lien" id="proposer">Proposer un mot de passe fort</button>
+  <p id="msg" role="status" aria-live="polite" class="muted" style="margin:4px 0 12px"></p>
   <button class="btn primary" type="submit" style="width:100%;justify-content:center;border:0">Enregistrer</button>
 </form>
 </div></article>
@@ -50,19 +75,93 @@
     'sb_publishable_O_bWbG8NCXR_03unPUk17g_slixbz-P');
   // Le lien de l'e-mail ouvre cette page avec un jeton temporaire : sans lui,
   // rien a faire ici.
-  var pret = false;
-  client.auth.onAuthStateChange(function (evenement, session) { if (session) pret = true; });
+  var pret = false, email = '';
+  function vu(session) { pret = true; email = ((session.user || {}).email || '').toLowerCase(); }
+  client.auth.onAuthStateChange(function (evenement, session) { if (session) vu(session); });
   client.auth.getSession().then(function (r) {
-    if (r.data && r.data.session) pret = true;
+    if (r.data && r.data.session) vu(r.data.session);
     if (!pret && location.hash.indexOf('access_token') < 0) {
       f.hidden = true;
       dire("Ce lien n'est plus valide. Redemande un e-mail depuis l'application : Profil, Compte en ligne, Mot de passe oublié.", true);
     }
   });
+  // Le champ guide pendant la frappe : son contour sert de jauge, et un mot de
+  // passe fort se propose tout seul. Memes regles que l'app (ReglesCompte.force
+  // dans lib/services/compte.dart) : a changer des deux cotes.
+  var champ = document.getElementById('mdp'), boite = document.getElementById('boite'),
+    etat = document.getElementById('etat'), oeil = document.getElementById('oeil'), propose = null;
+  var DEVINABLES = ['password', 'passw0rd', 'p@ssw0rd', 'motdepasse', 'mdp', 'azerty', 'azertyui', 'azertyuiop',
+    'qwerty', 'qwertyui', 'qwertyuiop', 'qwertz', 'iloveyou', 'jetaime', 'soleil', 'bonjour', 'coucou', 'doudou',
+    'loulou', 'chouchou', 'chocolat', 'football', 'marseille', 'superman', 'pokemon', 'starwars', 'welcome',
+    'admin', 'letmein', 'changeme', 'trustno', 'sunshine', 'princess', 'dragon', 'monkey', 'master', 'secret',
+    'streetcoach', 'streetworkout', 'workout', 'calisthenics', 'musculation', 'abcd', 'azer', 'qwer', '1q2w3e4r',
+    'a1b2c3d4', '1qaz2wsx', '1234567890', '12341234', '123123123', '11223344', '12121212'];
+  var A_EVITER = ['bite', 'pute', 'puta', 'pipi', 'zizi', 'nazi', 'pede', 'gode', 'tepu', 'sida', 'zobi', 'zebi', 'kike'];
+  function force(mdp) {
+    if (!mdp) return 'vide';
+    if (mdp.length < 8) return 'court';
+    var m = mdp.toLowerCase(), suite = 1, pire = 1, pas = null, vus = {}, n = 0, repete = false, i, k, d;
+    for (i = 0; i < m.length; i++) {
+      if (!vus[m[i]]) { vus[m[i]] = 1; n++; }
+      if (!i) continue;
+      d = m.charCodeAt(i) - m.charCodeAt(i - 1);
+      suite = Math.abs(d) > 1 ? 1 : (d === pas ? suite + 1 : 2);
+      pas = d;
+      if (suite > pire) pire = suite;
+    }
+    for (k = 1; k <= Math.floor(m.length / 2); k++) {
+      if (m.length % k === 0 && m.substring(0, k).repeat(m.length / k) === m) repete = true;
+    }
+    var racine = m.replace(/[0-9!@#$%*?._-]+$/, ''), nom = email.split('@')[0];
+    if (pire >= Math.max(6, Math.floor(m.length / 2)) || repete || n < 5 || DEVINABLES.indexOf(m) >= 0 ||
+        DEVINABLES.indexOf(racine) >= 0 || (nom.length >= 4 && (racine === nom || m === email))) return 'devinable';
+    var connu = DEVINABLES.some(function (r) { return r.length >= 6 && m.indexOf(r) >= 0; });
+    var classes = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/].filter(function (r) { return r.test(mdp); }).length;
+    return !connu && ((mdp.length >= 16 && classes >= 2) || (mdp.length >= 12 && classes >= 3)) ? 'fort' : 'correct';
+  }
+  function proposer() {
+    var c = 'bdfgklmnprstvxz', v = 'aeiou', t = new Uint32Array(13);
+    for (;;) {
+      crypto.getRandomValues(t);
+      var blocs = [], k = 0, i;
+      for (i = 0; i < 3; i++) blocs.push(c[t[k++] % 15] + v[t[k++] % 5] + c[t[k++] % 15] + v[t[k++] % 5]);
+      var mdp = blocs.join('-') + '-' + (10 + t[12] % 90);
+      if (!blocs.some(function (b) { return A_EVITER.indexOf(b) >= 0; }) && force(mdp) === 'fort') return mdp;
+    }
+  }
+  function jauge() {
+    var fo = force(champ.value);
+    boite.dataset.force = etat.dataset.force = fo;
+    // Un etat atteint s'annonce au lecteur d'ecran, pas le decompte lettre par lettre.
+    etat.setAttribute('aria-live', fo === 'devinable' || fo === 'fort' ? 'polite' : 'off');
+    etat.textContent = {
+      vide: 'Au moins 8 caractères.',
+      court: 'Il en manque ' + (8 - champ.value.length) + '.',
+      devinable: 'Trop facile à deviner.',
+      correct: 'Correct. Plus long, il devient fort.',
+      fort: champ.value === propose ? "Fort. Pense à l'enregistrer." : 'Fort.'
+    }[fo];
+    if (msg.textContent) dire('');
+  }
+  function montrer(visible) {
+    champ.type = visible ? 'text' : 'password';
+    oeil.setAttribute('aria-pressed', visible);
+  }
+  champ.addEventListener('input', jauge);
+  oeil.addEventListener('click', function () { montrer(champ.type === 'password'); });
+  document.getElementById('proposer').addEventListener('click', function () {
+    champ.value = propose = proposer();
+    montrer(true);
+    jauge();
+  });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var mdp = document.getElementById('mdp').value;
-    if (mdp.length < 8) { dire('Au moins 8 caractères.', true); return; }
+    var mdp = champ.value, fo = force(mdp);
+    if (fo === 'vide' || fo === 'court') { dire('Au moins 8 caractères.', true); champ.focus(); return; }
+    if (fo === 'devinable') { dire('Ce mot de passe est trop facile à deviner.', true); champ.focus(); return; }
+    // Masque avant l'envoi : c'est un champ « mot de passe » que le navigateur
+    // propose d'enregistrer.
+    montrer(false);
     dire('Enregistrement...');
     client.auth.updateUser({ password: mdp }).then(function (r) {
       if (r.error) { dire("Impossible d'enregistrer. Le lien a peut-être expiré, redemande un e-mail depuis l'application.", true); return; }
