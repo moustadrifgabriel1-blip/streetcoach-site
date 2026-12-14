@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nouveau mot de passe, StreetCoach</title>
 <meta name="description" content="Choisis un nouveau mot de passe pour ton compte StreetCoach.">
-<meta name="theme-color" content="#16181C">
+<meta name="theme-color" content="#EEF2F1">
 <meta property="og:title" content="Nouveau mot de passe, StreetCoach">
 <meta property="og:description" content="Choisis un nouveau mot de passe pour ton compte StreetCoach.">
 <meta property="og:type" content="website">
@@ -18,16 +18,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://streetcoach.ch/nouveau-mot-de-passe.html">
 <meta name="robots" content="noindex">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
 <link rel="icon" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Geist:wght@400;500;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=77a6fdf4">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1e26e5e4">
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="index.html"><img src="img/icone.png" alt="" width="32" height="32">StreetCoach</a>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="10.5" fill="none" stroke="#17C3D3" stroke-width="5"/><circle cx="25.5" cy="6.5" r="4.5" fill="currentColor"/></svg>StreetCoach</a>
   <nav aria-label="Navigation principale">
     <a class="opt" href="index.html#app">L'app</a>
     <a class="opt" href="index.html#methode">La méthode</a>
@@ -44,22 +45,19 @@
 <p class="muted" id="intro">Tape le tien, ou prends celui qu'on te propose.</p>
 <style>
 .mdp{position:relative}
-.mdp input{width:100%;min-height:56px;padding:0 56px 0 16px;border-radius:16px;border:1.5px solid var(--dim);
-  background:var(--surface);color:var(--chalk);font:500 16px "Martian Mono",ui-monospace,monospace;transition:border-color .25s}
-.mdp input:focus-visible{outline:0;border-color:var(--chalk);box-shadow:0 0 0 3px rgba(237,238,240,.22)}
-.mdp[data-force=devinable] input{border-color:var(--flare)}
-.mdp[data-force=correct] input{border-color:#FFB061}
-.mdp[data-force=fort] input{border-color:var(--mineral)}
-.mdp button{position:absolute;right:4px;top:4px;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;
-  background:none;color:var(--steel);cursor:pointer}
-.mdp button[aria-pressed=true]{color:var(--chalk)}
-.mdp button:focus-visible,.lien:focus-visible{outline:3px solid var(--mineral);outline-offset:2px}
-#etat{min-height:1.6em;margin:10px 0 0;color:var(--steel)}
-#etat[data-force=devinable]{color:#FFB061}
-#etat[data-force=fort]{color:var(--mineral)}
-.lien{background:none;border:0;min-height:48px;padding:0;color:var(--chalk);font:inherit;font-weight:600;
+.mdp input{width:100%;min-height:58px;padding:0 56px 0 16px;border-radius:2px;border:2px solid var(--filet);
+  background:#fff;color:var(--encre);font:500 16px ui-monospace,"SF Mono",Menlo,monospace;transition:border-color .25s}
+.mdp[data-force=devinable] input{border-color:var(--ardoise)}
+.mdp[data-force=correct] input{border-color:var(--abysse)}
+.mdp[data-force=fort] input{border-color:var(--abysse);border-width:3px}
+.mdp input:focus-visible{outline:3px solid var(--encre);outline-offset:2px}
+.mdp button{position:absolute;right:5px;top:5px;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:2px;
+  background:none;color:var(--ardoise);cursor:pointer}
+.mdp button[aria-pressed=true]{color:var(--encre)}
+#etat{min-height:1.6em;margin:10px 0 0;color:var(--ardoise)}
+#etat[data-force=fort]{color:var(--abysse);font-weight:600}
+.lien{background:none;border:0;min-height:48px;padding:0;color:var(--abysse);font:inherit;font-weight:600;
   text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.mdp input{transition:none}}
 </style>
 <form id="f" novalidate>
   <label for="mdp" class="label" style="display:block;margin:24px 0 8px">Nouveau mot de passe</label>
@@ -79,7 +77,7 @@
 <script>
 (function () {
   var msg = document.getElementById('msg'), f = document.getElementById('f');
-  function dire(t, erreur) { msg.textContent = t; msg.style.color = erreur ? 'var(--flare)' : 'var(--mineral)'; }
+  function dire(t, erreur) { msg.textContent = t; msg.style.color = erreur ? 'var(--encre)' : 'var(--abysse)'; msg.style.fontWeight = erreur ? '700' : '600'; }
   var client = supabase.createClient('https://oyyoajcfwcirvpuszhbb.supabase.co',
     'sb_publishable_O_bWbG8NCXR_03unPUk17g_slixbz-P');
   // Le lien de l'e-mail ouvre cette page avec un jeton temporaire : sans lui,
@@ -187,7 +185,7 @@
 <footer><div class="wrap">
   <div class="pied">
     <div class="marque">
-      <a class="brand" href="index.html"><img src="img/icone.png" alt="" width="32" height="32">StreetCoach</a>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="10.5" fill="none" stroke="#17C3D3" stroke-width="5"/><circle cx="25.5" cy="6.5" r="4.5" fill="currentColor"/></svg>StreetCoach</a>
       <p>Le coach de street workout qui tient dans ta poche. Conçu et développé en Suisse.</p>
       <a class="btn primary petit" href="https://apps.apple.com/app/id6788873021">Télécharger sur l'App Store</a>
     </div>
@@ -196,6 +194,7 @@
       <a href="index.html#methode">La méthode</a>
       <a href="index.html#figures">Les figures</a>
       <a href="index.html#nouveautes">Nouveautés</a>
+      <a href="a-propos.html">À propos</a>
     </nav>
     <nav aria-label="Aide"><b>Aide</b>
       <a href="index.html#questions">Questions fréquentes</a>
@@ -210,7 +209,7 @@
       <a href="supprimer-compte.html">Supprimer mon compte</a>
     </nav>
   </div>
-  <div class="bas">
+  <div class="bas-pied">
     <span>© 2026 StreetCoach. Édité par Gabriel Moustadrif, Suisse.</span>
     <span>Apple, iPhone, Apple Watch et App Store sont des marques d'Apple Inc.</span>
   </div>
