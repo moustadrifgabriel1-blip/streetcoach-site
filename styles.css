@@ -74,6 +74,12 @@ header.nav{position:sticky;top:0;z-index:20;background:var(--papier);border-bott
 .btn:active{transform:translateY(1px)}
 .btn.petit{min-height:46px;padding:0 18px;font-size:.92rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta+.cta{margin-top:14px}
+.badge{display:inline-flex;line-height:0;transition:transform .3s var(--sortie)}
+.badge:hover{transform:translateY(-2px)}
+.badge img{height:54px;width:auto;display:block}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.badges .badge img{height:44px}
 .note{font-size:.9rem;color:var(--ardoise);margin-top:16px}
 
 /* --------------------------------------------------------------- la barre */
@@ -265,6 +271,9 @@ footer a:hover{color:var(--lagon)}
   text-transform:uppercase;margin-bottom:8px}
 .pied .btn{border-color:var(--lagon)}
 .pied .btn:hover{color:var(--lagon)}
+.pied .btn:not(.primary){color:var(--papier);margin-top:10px}
+.pied .btn:not(.primary)::before{background:var(--lagon)}
+.pied .btn:not(.primary):hover{color:var(--encre)}
 .bas-pied{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;margin-top:56px;padding-top:24px;
   border-top:1px solid var(--trait-sombre);font-size:.82rem}
 

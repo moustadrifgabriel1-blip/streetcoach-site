@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1e26e5e4">
+<link rel="stylesheet" href="styles.css?v=acb9bf2c">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -33,7 +33,7 @@
     <a class="opt" href="index.html#methode">La méthode</a>
     <a class="opt" href="index.html#figures">Les figures</a>
     <a class="opt" href="support.html">Support</a>
-    <a class="obtenir" href="https://apps.apple.com/app/id6788873021">Télécharger</a>
+    <a class="obtenir" href="https://apps.apple.com/app/id6788873021" data-play="https://play.google.com/store/apps/details?id=com.gabriel.streetcoach">Télécharger</a>
   </nav>
 </div></header>
 <main>
@@ -78,7 +78,8 @@
     <div class="marque">
       <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="10.5" fill="none" stroke="#17C3D3" stroke-width="5"/><circle cx="25.5" cy="6.5" r="4.5" fill="currentColor"/></svg>StreetCoach</a>
       <p>Le coach de street workout qui tient dans ta poche. Conçu et développé en Suisse.</p>
-      <a class="btn primary petit" href="https://apps.apple.com/app/id6788873021">Télécharger sur l'App Store</a>
+      <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6788873021" rel="noopener"><img src="img/badge-appstore.svg" alt="Télécharger dans l'App Store" width="171" height="54"></a>
+<a class="badge" href="https://play.google.com/store/apps/details?id=com.gabriel.streetcoach" rel="noopener"><img src="img/badge-googleplay.png" alt="Disponible sur Google Play" width="182" height="54"></a></div>
     </div>
     <nav aria-label="Produit"><b>Produit</b>
       <a href="index.html#app">L'app</a>
@@ -86,6 +87,7 @@
       <a href="index.html#figures">Les figures</a>
       <a href="index.html#nouveautes">Nouveautés</a>
       <a href="a-propos.html">À propos</a>
+      <a href="application-street-workout.html">Choisir son app</a>
     </nav>
     <nav aria-label="Aide"><b>Aide</b>
       <a href="index.html#questions">Questions fréquentes</a>
@@ -102,8 +104,9 @@
   </div>
   <div class="bas-pied">
     <span>© 2026 StreetCoach. Édité par Gabriel Moustadrif, Suisse.</span>
-    <span>Apple, iPhone, Apple Watch et App Store sont des marques d'Apple Inc.</span>
+    <span>Apple, iPhone, Apple Watch et App Store sont des marques d'Apple Inc. Google Play est une marque de Google LLC.</span>
   </div>
 </div></footer>
+<script>if(/Android/.test(navigator.userAgent))document.querySelectorAll("a[data-play]").forEach(function(a){a.href=a.dataset.play})</script>
 </body>
 </html>
