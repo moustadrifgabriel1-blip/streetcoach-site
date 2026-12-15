@@ -6,17 +6,6 @@
    epinglage sur telephone, le defilement natif y reste roi. */
 (function () {
   var racine = document.documentElement;
-  // Bouton pause du ruban : il marche avec ou sans GSAP.
-  // Sans ce fichier, le ruban reste fixe et le bouton cache.
-  racine.classList.add('js');
-  var zone = document.querySelector('.ruban-zone');
-  if (zone) {
-    var pause = zone.querySelector('.pause');
-    pause.hidden = false;
-    pause.addEventListener('click', function () {
-      pause.firstChild.textContent = zone.classList.toggle('arret') ? 'Lecture' : 'Pause';
-    });
-  }
   if (!racine.classList.contains('anime')) return;
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Lenis) {
     racine.classList.remove('anime');
@@ -84,21 +73,6 @@
     });
   }
 
-  // --------------------------------------------------------------- ruban
-  // Le ruban defile seul, accelere et se penche avec la vitesse du doigt.
-  var ruban = $('.ruban>div');
-  var boucle = gsap.to(ruban, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-  var penche = gsap.quickTo(ruban, 'skewX', { duration: 0.5, ease: 'power3.out' });
-  var allure = 1;
-  var reduit = matchMedia('(prefers-reduced-motion: reduce)');
-  gsap.ticker.add(function () {
-    var v = lenis.velocity;
-    allure += (1 + Math.min(Math.abs(v) * 0.4, 8) - allure) * 0.08;
-    var arret = reduit.matches || (zone && zone.classList.contains('arret'));
-    boucle.timeScale(arret ? 0 : allure);
-    penche(arret ? 0 : gsap.utils.clamp(-10, 10, -v * 0.3));
-  });
-
   // --------------------------------------------------------------- titres
   $$('.decoupe').forEach(function (titre) {
     SplitText.create(titre, {
@@ -112,18 +86,7 @@
     });
   });
 
-  // ------------------------------------------------------------ apparitions
-  // Par paquets : ce qui entre ensemble apparait en cascade.
-  var montent = '.head .label, .head p, .grille>div, ul.check li, .faq details, .autres figure,' +
-    ' .parcours>div, .chiffres .c, .citation, .citation~p, .signe, .final .bas';
-  gsap.set(montent, { opacity: 0, y: 32 });
-  ScrollTrigger.batch(montent, {
-    start: 'top 90%', once: true,
-    onEnter: function (els) {
-      gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.07, overwrite: true });
-    }
-  });
-
+  // ------------------------------------------------------------ methode
   // Les lignes de la methode : le filet se trace, puis le texte suit.
   gsap.set('.ligne', { '--t': 0 });
   gsap.set('.ligne>*', { opacity: 0, x: -16 });
@@ -135,19 +98,6 @@
         gsap.to(el.children, { opacity: 1, x: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.25 + i * 0.1 });
       });
     }
-  });
-
-  // Les chiffres comptent jusqu'a leur valeur.
-  $$('[data-n]').forEach(function (b) {
-    var fin = +b.dataset.n;
-    if (!fin) return;
-    var o = { v: 0 };
-    b.textContent = '0';
-    gsap.to(o, {
-      v: fin, duration: 1.8, ease: 'power3.out',
-      scrollTrigger: { trigger: b, start: 'top 90%', once: true },
-      onUpdate: function () { b.textContent = Math.round(o.v); }
-    });
   });
 
   // ------------------------------------------ figures, etape par etape
