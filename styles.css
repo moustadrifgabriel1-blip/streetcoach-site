@@ -363,3 +363,53 @@ html:not(.anime) .photos img:not(:first-child){display:none}
   .nav nav a.opt::after,.btn,.btn::before,.btn .fl,.suite .fl,.badge,.ligne .n,.ligne h3{transition:none}
   .faq summary::before,.faq summary::after{transition:background-color .2s}
 }
+
+/* ----------------------------------------- le haut de page en 3D (h3d) */
+/* Active seulement si WebGL est la (classe h3d posee dans l'en-tete).
+   Sans elle, tout ce bloc dort et le haut de page classique s'affiche. */
+.h3d-toile,.actes,.h3d-fil,.h3d-invite{display:none}
+.h3d .hero{height:420svh;padding:0;overflow:visible;background:var(--encre);color:var(--papier)}
+.h3d .h3d-colle{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden}
+.h3d .h3d-toile{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s var(--sortie)}
+.h3d .hero.pret .h3d-toile{opacity:1}
+.h3d .hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+.h3d .hero .label{color:var(--brume)}
+.h3d .hero h1{font-size:clamp(3rem,min(8.2vw,12svh),7rem);margin-top:16px}
+/* Le titre suit les actes : la ligne en cours se remplit, les autres restent au trait. */
+.h3d .hero h1 .l>span{color:transparent;-webkit-text-stroke:1.5px rgba(159,176,180,.6);
+  transition:color .6s var(--sortie),-webkit-text-stroke-color .6s var(--sortie)}
+.h3d .hero[data-acte="0"] h1 .l:nth-child(1)>span,
+.h3d .hero[data-acte="1"] h1 .l:nth-child(2)>span{color:var(--papier);-webkit-text-stroke-color:var(--papier)}
+.h3d .hero[data-acte="2"] h1 .l:nth-child(3)>span{color:var(--lagon);-webkit-text-stroke-color:var(--lagon)}
+.h3d .hero .barre,.h3d .pendu{display:none}
+.h3d .hero .bas{display:block}
+.h3d .hero .texte{padding:clamp(20px,3svh,36px) 0 0;max-width:30em}
+.h3d .hero .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);margin-bottom:24px}
+.h3d .hero .note{color:var(--brume)}
+.h3d .hero .suite{color:var(--papier);margin-left:0}
+.h3d .hero .suite:hover{color:var(--lagon)}
+.h3d .hero :focus-visible{outline-color:var(--lagon)}
+.h3d .actes{display:grid;position:absolute;bottom:clamp(28px,5svh,56px);margin:0;padding:0;list-style:none;
+  right:max(var(--gout),calc((100% - var(--max)) / 2 + var(--gout)));width:min(21em,32vw)}
+.h3d .actes li{grid-area:1/1;display:flex;gap:16px;align-items:baseline;opacity:0;transform:translateY(12px);
+  transition:opacity .5s var(--sortie),transform .5s var(--sortie)}
+.h3d .actes b{font:900 2.6rem/1 "Archivo",sans-serif;font-stretch:62%;color:var(--lagon)}
+.h3d .actes span{color:var(--brume);font-size:.98rem;line-height:1.45}
+.h3d .hero[data-acte="0"] .actes li:nth-child(1),
+.h3d .hero[data-acte="1"] .actes li:nth-child(2),
+.h3d .hero[data-acte="2"] .actes li:nth-child(3){opacity:1;transform:none}
+/* Le fil : la barre de la marque, qui se tend avec le defilement. */
+.h3d .h3d-fil{display:block;position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--trait-sombre)}
+.h3d .h3d-fil i{display:block;height:100%;background:var(--lagon);transform:scaleX(0);transform-origin:left;will-change:transform}
+.h3d .h3d-invite{display:block;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--brume);
+  transition:opacity .4s var(--sortie)}
+.h3d .hero.parti .h3d-invite{opacity:0}
+@media (max-width:900px){
+  .h3d .hero{height:380svh}
+  .h3d .hero .wrap{justify-content:flex-end;padding-bottom:28px}
+  .h3d .hero h1{font-size:clamp(2.6rem,min(13.5vw,8.6svh),4.2rem);margin-top:12px}
+  .h3d .hero .texte{padding-top:16px}
+  .h3d .hero .lead{font-size:1rem;margin-bottom:16px}
+  .h3d .hero .badge img{height:44px}
+  .h3d .hero .note,.h3d .hero .suite,.h3d .actes,.h3d .h3d-invite{display:none}
+}
